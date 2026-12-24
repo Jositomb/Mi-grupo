@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172d3a"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Mi Grupo · Calendario compartido</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=1">
+<script src="config.js?v=1" defer></script><script src="app.js?v=1" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="brand-icon">▦</div><div><h1>Mi Grupo</h1><p id="groupName">Calendario compartido</p></div></div><div class="top-actions"><button class="status" id="statusButton" type="button" title="Estado de conexión"><span id="statusDot"></span><span id="statusText">Demostración</span></button><button class="icon-btn settings-btn" id="settingsButton" title="Ajustes" aria-label="Ajustes">⚙</button></div></header>
+<main class="layout">
+<aside class="sidebar">
+ <div class="side-label">MI AGENDA</div>
+ <button class="nav active" data-view="month"><span>▦</span> Calendario mensual</button>
+ <button class="nav" data-view="week"><span>▤</span> Calendario semanal</button>
+ <button class="nav" data-view="list"><span>☷</span> Próximos eventos</button>
+ <div class="side-divider"></div>
+ <div class="side-label">FILTRAR EVENTOS</div>
+ <label class="sr-only" for="search">Buscar eventos</label><input id="search" class="search" placeholder="Buscar evento…" type="search">
+ <label class="field-label" for="personFilter">Responsable</label><select id="personFilter"><option value="">Todos</option></select>
+ <label class="field-label" for="categoryFilter">Tipo de evento</label><select id="categoryFilter"><option value="">Todos</option><option>Actividad</option><option>Reunión</option><option>Personal del grupo</option><option>Otro</option></select>
+ <button class="text-btn" id="clearFilters">Limpiar filtros</button>
+ <div class="side-note"><strong>Una agenda, todo el grupo.</strong><p>Los eventos reales se guardan en Google Calendar. Cada miembro accede con su propia cuenta.</p><button id="sideConnect" class="button secondary small">Conectar Google</button></div>
+</aside>
+<section class="main-content">
+<div class="intro"><div><p class="eyebrow" id="dateHeading"></p><h2 id="welcome">Organiza vuestro tiempo</h2><p id="subtitle">Consulta, planifica y comparte los eventos del grupo.</p></div><button id="newEvent" class="button primary"><span class="plus">+</span> Nuevo evento</button></div>
+<div class="notice" id="notice"><div><strong>Modo demostración</strong><span>Prueba la app con datos de ejemplo. No se comparten ni se sincronizan.</span></div><button class="button secondary small" id="noticeAction">Configurar grupo</button></div>
+<div class="stats"><div class="stat"><div class="stat-icon mint">▦</div><div><p>Eventos del mes</p><strong id="monthCount">—</strong></div></div><div class="stat"><div class="stat-icon blue">◷</div><div><p>Próximos 7 días</p><strong id="weekCount">—</strong></div></div><div class="stat"><div class="stat-icon peach">◎</div><div><p>Responsables del mes</p><strong id="peopleCount">—</strong></div></div></div>
+<div class="calendar-panel">
+ <div class="calendar-toolbar"><div class="date-controls"><button class="icon-btn" id="prev" title="Anterior" aria-label="Anterior">‹</button><button class="icon-btn" id="next" title="Siguiente" aria-label="Siguiente">›</button><button class="button secondary small" id="today">Hoy</button><h3 id="periodTitle"></h3></div><div class="view-actions"><button class="icon-btn" id="refresh" title="Actualizar eventos" aria-label="Actualizar eventos">↻</button><div class="segmented" aria-label="Vista"><button data-view="month" class="active">Mes</button><button data-view="week">Semana</button><button data-view="list">Agenda</button></div></div></div>
+ <div id="calendar" aria-live="polite"></div>
+</div>
+<section class="day-panel"><div class="day-heading"><div><p class="eyebrow">AGENDA DEL DÍA</p><h3 id="selectedTitle"></h3></div><button class="button secondary small" id="newOnDay">+ Añadir</button></div><div id="dayEvents"></div></section>
+<footer>Mi Grupo · <button class="text-btn" id="footerSettings">Ajustes y sincronización</button> · <a href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></footer>
+</section>
+</main>
+<nav class="mobile-nav"><button data-view="month" class="active"><span>▦</span>Mes</button><button data-view="week"><span>▤</span>Semana</button><button data-view="list"><span>☷</span>Agenda</button><button id="mobileFilters"><span>⚲</span>Filtros</button><button id="mobileSettings"><span>⚙</span>Ajustes</button></nav>
+<dialog id="eventDialog"><form id="eventForm"><div class="modal-head"><div><p class="eyebrow">MI GRUPO</p><h2 id="eventTitle">Nuevo evento</h2></div><button type="button" class="icon-btn close" data-close="eventDialog" aria-label="Cerrar">×</button></div>
+<div class="form-body"><div id="eventMessage" class="form-message hidden"></div>
+<label>Título del evento <span class="required">*</span><input id="eventName" required maxlength="160" placeholder="Ej. Reunión del equipo"></label>
+<div class="form-grid"><label>Responsable<input id="eventPerson" maxlength="80" placeholder="Nombre de la persona"></label><label>Tipo de evento<select id="eventCategory"><option>Actividad</option><option>Reunión</option><option>Personal del grupo</option><option>Otro</option></select></label></div>
+<label class="check"><input type="checkbox" id="allDay"> Todo el día</label>
+<div class="form-grid"><label>Fecha de inicio <span class="required">*</span><input type="date" id="startDate" required></label><label class="time-field">Hora de inicio<input type="time" id="startTime" value="09:00" required></label><label>Fecha final <span class="required">*</span><input type="date" id="endDate" required></label><label class="time-field">Hora final<input type="time" id="endTime" value="10:00" required></label></div>
+<label id="repeatField">Repetir<select id="repeat"><option value="">No repetir</option><option value="WEEKLY">Cada semana</option><option value="BIWEEKLY">Cada dos semanas</option><option value="MONTHLY">Cada mes</option><option value="DAILY">Cada día</option></select></label>
+<label>Color del evento<div class="colors" id="colors"></div></label>
+<label>Ubicación<input id="eventLocation" maxlength="200" placeholder="Lugar o enlace"></label>
+<label>Notas<textarea id="eventNotes" rows="3" maxlength="3000" placeholder="Información útil para el grupo"></textarea></label>
+<div id="eventDetails" class="muted"></div><a id="openGoogle" class="hidden" target="_blank" rel="noopener">Abrir en Google Calendar ↗</a></div>
+<div class="modal-foot"><button type="button" class="button danger hidden" id="deleteEvent">Eliminar</button><div class="spacer"></div><button type="button" class="button secondary" data-close="eventDialog">Cancelar</button><button type="submit" class="button primary" id="saveEvent">Guardar</button></div></form></dialog>
+<dialog id="settingsDialog"><form id="settingsForm"><div class="modal-head"><div><p class="eyebrow">CONFIGURACIÓN</p><h2>Vuestro calendario</h2></div><button type="button" class="icon-btn close" data-close="settingsDialog" aria-label="Cerrar">×</button></div><div class="form-body">
+<div class="mode-card"><strong id="settingsConnection">Sin conexión a Google</strong><p>La app solo comparte eventos si todos utilizan el mismo calendario de Google y aceptan su invitación.</p><button type="button" class="button secondary" id="disconnect">Cerrar conexión</button></div>
+<label>Nombre del grupo<input id="configName" maxlength="80" placeholder="Mi Grupo"></label>
+<label>OAuth Client ID de Google<input id="configClient" type="text" placeholder="…apps.googleusercontent.com" autocomplete="off"></label>
+<label>ID del calendario compartido<input id="configCalendar" type="text" placeholder="…@group.calendar.google.com" autocomplete="off"></label>
+<label>Tu nombre (responsable habitual)<input id="configPerson" maxlength="80" placeholder="Tu nombre"></label>
+<p class="muted">El administrador configura estos datos una vez. No se necesita ni se debe introducir un secreto de cliente. Consulta el archivo LEEME.txt incluido en el ZIP.</p>
+<div id="settingsError" class="form-message hidden"></div><button class="button secondary" type="button" id="tryDemo">Volver a la demostración local</button></div><div class="modal-foot"><button type="button" class="button secondary" data-close="settingsDialog">Cerrar</button><button type="submit" class="button primary">Guardar y conectar</button></div></form></dialog>
+<dialog id="filtersDialog"><div class="modal-head"><h2>Filtros</h2><button class="icon-btn close" data-close="filtersDialog" aria-label="Cerrar">×</button></div><div class="form-body" id="mobileFilterBody"></div><div class="modal-foot"><button class="button primary" data-close="filtersDialog">Listo</button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>

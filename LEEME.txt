@@ -1,0 +1,109 @@
+MI GRUPO · V1
+Calendario compartido web orientado a grupos pequeños.
+====================================================
+
+PRIMERO: PRUÉBALA
+Descomprime el ZIP. Todos los archivos están en la raíz.
+Abre index.html en un navegador o publica los archivos en GitHub Pages.
+La demostración usa eventos de ejemplo y guarda los cambios en ese navegador.
+NO hay sincronización entre dispositivos en la demostración.
+
+1. PUBLICAR EN GITHUB PAGES
+- Crea un repositorio nuevo, por ejemplo mi-grupo.
+- Sube TODOS los archivos descomprimidos a la raíz del repositorio (no el ZIP).
+- En Settings > Pages, elige Deploy from a branch, main, /(root) y Save.
+- Abre el enlace que GitHub indique cuando haya terminado de publicar.
+- No incluyas contraseñas, secretos de cliente ni datos personales en el repositorio.
+
+2. CREAR EL CALENDARIO REAL
+- En tu Mac, entra en https://calendar.google.com
+- Otros calendarios (+) > Crear un calendario. Nombre: Mi Grupo.
+- Ajustes y uso compartido del calendario nuevo:
+  añade el correo de Google de cada integrante y concede «Hacer cambios en eventos».
+  No lo hagas público. No hace falta permitir gestionar el uso compartido.
+- Cada integrante debe aceptar la invitación en su propia cuenta de Google.
+- En Integrar calendario, copia el ID del calendario (termina normalmente
+  en @group.calendar.google.com). La app solo acepta calendarios secundarios.
+
+3. CONECTAR LA APLICACIÓN CON GOOGLE (UNA VEZ, EL ADMINISTRADOR)
+- En https://console.cloud.google.com crea un proyecto, por ejemplo Mi Grupo.
+- En APIs y servicios > Biblioteca, busca Google Calendar API y habilítala.
+- En Google Auth Platform, configura Branding, Audience y Data Access.
+  * Nombre: Mi Grupo. Correo de soporte: el tuyo.
+  * Audience: External. Para probar con el grupo, deja Testing y añade
+    como test users todas las cuentas de Google que utilizarán la app.
+  * Data Access: añade este alcance:
+      https://www.googleapis.com/auth/calendar.events
+    Google informa de que este permiso permite acceder a los eventos de los
+    calendarios de cada usuario; Mi Grupo limita sus llamadas al calendario
+    secundario configurado. No se necesita un permiso para leer la agenda personal
+    aparte de este alcance técnico general.
+- En Clients > Create client, elige Web application.
+- En Authorized JavaScript origins añade SOLO el origen de GitHub Pages.
+  Ejemplo: https://TUUSUARIO.github.io (sin /mi-grupo ni barra final).
+  Para pruebas locales, usa un servidor HTTP en localhost y autoriza ese origen.
+  El login de Google no funciona desde file://.
+- Copia el Client ID, que acaba en .apps.googleusercontent.com.
+  NO se debe copiar el Client Secret ni guardar contraseñas.
+- Abre config.js con un editor. Sustituye los campos vacíos clientId y calendarId
+  por los dos valores anteriores. Puedes cambiar groupName. Vuelve a subir
+  config.js a la raíz de tu repositorio y recarga la web.
+  (También se pueden introducir los datos manualmente en Ajustes, pero entonces
+  hay que hacerlo en cada navegador. La configuración de config.js evita eso.)
+- Comparte el enlace de la aplicación con el grupo, no las contraseñas.
+  Cada integrante pulsa Conectar Google y concede el permiso a su propia cuenta.
+
+IMPORTANTE SOBRE OAUTH
+Google controla la autorización. En modo Testing hay límite de 100 usuarios de
+prueba y las autorizaciones caducan a los 7 días: puede pedir consentimiento
+otra vez. Los tokens web también caducan; la app solicita volver a conectar
+cuando sea necesario. Dependiendo de las restricciones de la cuenta, Google
+puede exigir verificación o aprobación de su administrador. Antes de pasar
+a In production, revisa los requisitos de Google, privacidad y marca.
+Una web estática no necesita ni almacena secretos, ni mantiene una sesión
+permanente en segundo plano. Los cambios se guardan directamente en Google.
+Documentación oficial:
+https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid
+https://developers.google.com/identity/oauth2/web/guides/use-token-model
+https://developers.google.com/workspace/calendar/api/auth
+https://support.google.com/cloud/answer/15549945
+
+4. VER LOS EVENTOS EN EL CALENDARIO PERSONAL
+- Google Calendar (Android, iPhone, web): activa el calendario compartido
+  en la lista de calendarios de la cuenta.
+- iPhone/iPad con Calendario de Apple: Ajustes > Apps > Calendario >
+  Cuentas de Calendario > Añadir cuenta > Google; activa Calendarios.
+  En Calendario > Calendarios selecciona el del grupo.
+  Si el calendario compartido no aparece, comprueba que aceptaste la invitación
+  y que está seleccionado en https://calendar.google.com/calendar/syncselect
+  con la misma cuenta. La sincronización depende de Google y del sistema.
+- Otras aplicaciones de agenda: añade la cuenta de Google si admiten
+  calendarios compartidos con sincronización. En caso contrario, usa la web
+  o la app de Google Calendar.
+Los eventos del grupo aparecen junto a los personales, NO se duplican en cada
+calendario privado. Los eventos privados no se consultan desde Mi Grupo.
+Los avisos y recordatorios dependen de la configuración de Google Calendar
+de cada integrante. Un archivo ICS importado no sería una sincronización viva.
+
+5. USO
+Mes, semana o agenda de los próximos 60 días desde el periodo elegido.
+Selecciona un día para consultar sus eventos; Nuevo evento permite crear
+actividades, indicar responsable, tipo, color, lugar, notas y recurrencia
+diaria/semanal/quincenal/mensual. Las fechas finales de todo el día son inclusivas.
+Al editar una ocurrencia recurrente, solo cambias esa fecha. Utiliza Google
+Calendar para cambiar o borrar la serie completa o configurar reglas avanzadas.
+Los demás miembros con permisos de edición pueden editar y eliminar los eventos.
+El modo conectado refresca al guardar, al volver a la página y aproximadamente
+cada 45 segundos cuando está activa. Puedes actualizar manualmente.
+Si no hay Internet, no se puede escribir en el calendario real; no se crean
+copias locales ni se ponen operaciones pendientes en cola.
+En iPhone: Safari > Compartir > Añadir a pantalla de inicio.
+En Android: navegador compatible > Instalar aplicación/Añadir a inicio.
+
+6. COMPROBAR ANTES DE COMPARTIR
+Conecta tu cuenta, crea un evento de prueba, compruébalo en Google Calendar.
+Pide a otro miembro autorizado que lo cambie y verifica que tú ves el cambio.
+Comprueba que ambos lo ven también en sus aplicaciones de calendario.
+V1 no incluye un backend propio ni gestión de usuarios dentro de la app.
+Se han previsto modos demostración y conexión real, pero la autorización
+con tus cuentas y tu proyecto de Google debe probarse al configurarlos.
